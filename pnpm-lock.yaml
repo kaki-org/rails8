@@ -235,10 +235,10 @@ importers:
         version: 2.7.16
       webpack:
         specifier: ^5.111.1
-        version: 5.113.0(postcss@8.5.33)(webpack-cli@7.3.1)
+        version: 5.113.0(postcss@8.5.33)(webpack-cli@7.3.3)
       webpack-cli:
         specifier: ^7.2.1
-        version: 7.3.1(webpack@5.113.0)
+        version: 7.3.3(webpack@5.113.0)
       webpack-remove-empty-scripts:
         specifier: ^1.0.1
         version: 1.1.1(webpack@5.113.0)
@@ -802,12 +802,12 @@ packages:
     resolution: {integrity: sha512-5H3Tce2GfzWbcr9VnSqyak2whFaONw4BdmI5BDnMXold4qSlCFd64XaMQESRh2vkDKmdUkv6rUo17UvZ9f9nXw==}
     engines: {node: '>=10.13.0'}
 
-  webpack-cli@7.3.1:
-    resolution: {integrity: sha512-enXzN0/2fWHX3tP2gpTV6U8/zz5RSbfWjSAc0VXOi0+hOY4ePdHanA+2kxrAC/SX0LHO4fOX5c9G1TdwpvUj/g==}
+  webpack-cli@7.3.3:
+    resolution: {integrity: sha512-oAceugsrptqM8+nPAfIh0MNBAbdm16PnH/+cOoLn1i9LZZU7jztYiqpcQm+ixlM/8lNCNtUPRdg9hYgLdwklsw==}
     engines: {node: '>=20.9.0'}
     hasBin: true
     peerDependencies:
-      '@bomb.sh/tab': ^0.0.22
+      '@bomb.sh/tab': ^0.0.22 || ^0.0.23
       js-yaml: ^4.0.0 || ^5.0.0
       json5: ^2.2.3
       toml: ^3.0.0 || ^4.0.0 || ^5.0.0
@@ -1222,7 +1222,7 @@ snapshots:
     dependencies:
       schema-utils: 4.3.3
       tapable: 2.3.2
-      webpack: 5.113.0(postcss@8.5.33)(webpack-cli@7.3.1)
+      webpack: 5.113.0(postcss@8.5.33)(webpack-cli@7.3.3)
 
   minimist@1.2.8: {}
 
@@ -1231,7 +1231,7 @@ snapshots:
       jest-worker: 27.5.1
       schema-utils: 4.8.5(webpack@5.113.0)
       terser: 5.51.2
-      webpack: 5.113.0(postcss@8.5.33)(webpack-cli@7.3.1)
+      webpack: 5.113.0(postcss@8.5.33)(webpack-cli@7.3.3)
     optionalDependencies:
       postcss: 8.5.33
 
@@ -1251,7 +1251,7 @@ snapshots:
     dependencies:
       loader-utils: 1.4.2
       lodash.defaults: 4.2.0
-      webpack: 5.113.0(postcss@8.5.33)(webpack-cli@7.3.1)
+      webpack: 5.113.0(postcss@8.5.33)(webpack-cli@7.3.3)
 
   rechoir@1.0.0: {}
 
@@ -1271,7 +1271,7 @@ snapshots:
       ajv-formats: 3.0.1
       ajv-keywords: 5.1.0(ajv@8.20.0)
     optionalDependencies:
-      webpack: 5.113.0(postcss@8.5.33)(webpack-cli@7.3.1)
+      webpack: 5.113.0(postcss@8.5.33)(webpack-cli@7.3.3)
 
   shallow-clone@3.0.1:
     dependencies:
@@ -1331,7 +1331,7 @@ snapshots:
       chalk: 4.1.2
       hash-sum: 2.0.0
       watchpack: 2.4.2
-      webpack: 5.113.0(postcss@8.5.33)(webpack-cli@7.3.1)
+      webpack: 5.113.0(postcss@8.5.33)(webpack-cli@7.3.3)
     optionalDependencies:
       '@vue/compiler-sfc': 3.5.47
       vue: 3.5.47
@@ -1358,14 +1358,14 @@ snapshots:
     dependencies:
       graceful-fs: 4.2.11
 
-  webpack-cli@7.3.1(webpack@5.113.0):
+  webpack-cli@7.3.3(webpack@5.113.0):
     dependencies:
       '@discoveryjs/json-ext': 1.1.0
       commander: 14.0.3
       envinfo: 7.21.0
       interpret: 3.1.1
       rechoir: 1.0.0
-      webpack: 5.113.0(postcss@8.5.33)(webpack-cli@7.3.1)
+      webpack: 5.113.0(postcss@8.5.33)(webpack-cli@7.3.3)
       webpack-merge: 6.0.1
 
   webpack-merge@6.0.1:
@@ -1377,11 +1377,11 @@ snapshots:
   webpack-remove-empty-scripts@1.1.1(webpack@5.113.0):
     dependencies:
       ansis: 4.0.0-node10
-      webpack: 5.113.0(postcss@8.5.33)(webpack-cli@7.3.1)
+      webpack: 5.113.0(postcss@8.5.33)(webpack-cli@7.3.3)
 
   webpack-sources@3.7.1: {}
 
-  webpack@5.113.0(postcss@8.5.33)(webpack-cli@7.3.1):
+  webpack@5.113.0(postcss@8.5.33)(webpack-cli@7.3.3):
     dependencies:
       '@types/estree': 1.0.9
       '@types/json-schema': 7.0.15
@@ -1400,7 +1400,7 @@ snapshots:
       watchpack: 2.6.4
       webpack-sources: 3.7.1
     optionalDependencies:
-      webpack-cli: 7.3.1(webpack@5.113.0)
+      webpack-cli: 7.3.3(webpack@5.113.0)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@napi-rs/image'
