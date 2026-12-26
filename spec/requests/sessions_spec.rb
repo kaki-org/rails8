@@ -12,6 +12,23 @@ RSpec.describe 'Sessions', type: :request do
       expect(session[:user_id]).to eq user.id
     end
   end
+  describe '退会済みユーザのセッションが残っているとき' do
+    let(:event) { create(:event) }
+    before do
+      sign_in_as user
+      user.destroy!
+    end
+    it 'セッションを破棄し、未ログインとしてイベントを参照できる' do
+      get event_path(event)
+      expect(response).to have_http_status :ok
+      expect(session[:user_id]).to be_nil
+    end
+    it 'ログインが必要な画面ではトップへ戻す' do
+      get new_event_path
+      expect(response).to redirect_to root_path
+      expect(session[:user_id]).to be_nil
+    end
+  end
   describe '#logout' do
     before do
       sign_in_as user
