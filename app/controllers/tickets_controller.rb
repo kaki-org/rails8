@@ -9,7 +9,7 @@ class TicketsController < ApplicationController
     event = Event.find(params[:event_id])
     @ticket = current_user.tickets.build do |t|
       t.event = event
-      t.comment = params[:ticket][:comment]
+      t.comment = ticket_params[:comment]
     end
     redirect_to event, notice: 'このイベントに参加表明しました' if @ticket.save
   rescue ActiveRecord::RecordNotUnique
@@ -24,5 +24,11 @@ class TicketsController < ApplicationController
     else
       redirect_to event_path(params[:event_id]), alert: 'このイベントには参加表明していません'
     end
+  end
+
+  private
+
+  def ticket_params
+    params.expect(ticket: [:comment])
   end
 end
