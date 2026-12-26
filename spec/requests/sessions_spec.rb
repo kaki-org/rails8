@@ -11,6 +11,12 @@ RSpec.describe 'Sessions', type: :request do
     it 'セッションが保持される' do
       expect(session[:user_id]).to eq user.id
     end
+    it 'ログイン前のセッションを引き継がない' do
+      delete logout_path # flash を積んでログイン前のセッションを作る
+      old_session_id = session.id.public_id
+      sign_in_as user
+      expect(session.id.public_id).not_to eq old_session_id
+    end
   end
   describe '退会済みユーザのセッションが残っているとき' do
     let(:event) { create(:event) }
