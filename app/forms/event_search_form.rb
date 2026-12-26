@@ -22,6 +22,9 @@ class EventSearchForm
 
   def start_at=(new_start_at)
     @start_at = new_start_at.in_time_zone
+  rescue ArgumentError
+    # 未ログインでも送れる値なので、日付として読めないときは未指定として扱う
+    @start_at = nil
   end
 
   private

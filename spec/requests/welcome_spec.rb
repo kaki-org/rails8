@@ -38,5 +38,17 @@ RSpec.describe 'Welcomes', type: :request do
         expect(response.body).to include event3.name
       end
     end
+    context '日付として読めない start_at を指定したとき' do
+      before do
+        Event.reindex
+        get root_path, params: { event_search_form: { start_at: '2021-99-99' } }
+      end
+      it '日付を未指定として扱い全件かえってくる' do
+        expect(response).to have_http_status(:success)
+        expect(response.body).to include event1.name
+        expect(response.body).to include event2.name
+        expect(response.body).to include event3.name
+      end
+    end
   end
 end
