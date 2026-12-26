@@ -16,8 +16,10 @@ class WelcomeController < ApplicationController
   private
 
   def event_search_form_params
-    # 想定外の型で届いた値は permit が取り除くので、未指定として扱われる
+    # 想定外の型で届いた値は未指定として扱う（配列は permit を通っても残るため、型を確かめる）
     permitted = params.permit(:page, event_search_form: %i[keyword start_at])
-    (permitted[:event_search_form] || {}).merge(page: permitted[:page])
+    conditions = permitted[:event_search_form]
+    conditions = {} unless conditions.is_a?(ActionController::Parameters)
+    conditions.merge(page: permitted[:page])
   end
 end
