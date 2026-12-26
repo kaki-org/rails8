@@ -57,6 +57,11 @@ RSpec.describe 'Tickets', type: :request do
         end.to change { Ticket.all.size }.by(1)
         expect(response.status).to eq 302
       end
+      it 'ticket パラメータが無いときは 400 になる例外が発生する' do
+        expect do
+          post event_tickets_path(event)
+        end.to raise_error(ActionController::ParameterMissing)
+      end
       context '既に参加表明しているとき' do
         before do
           create(:ticket, user:, event:)

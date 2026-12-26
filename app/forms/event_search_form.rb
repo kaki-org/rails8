@@ -21,7 +21,8 @@ class EventSearchForm
   end
 
   def start_at=(new_start_at)
-    @start_at = new_start_at.in_time_zone
+    # JSON では数値や真偽値も届く
+    @start_at = new_start_at.respond_to?(:in_time_zone) ? new_start_at.in_time_zone : nil
   rescue ArgumentError
     # 未ログインでも送れる値なので、日付として読めないときは未指定として扱う
     @start_at = nil
