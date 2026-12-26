@@ -16,6 +16,8 @@ class WelcomeController < ApplicationController
   private
 
   def event_search_form_params
-    params.fetch(:event_search_form, {}).permit(:keyword, :start_at).merge(page: params[:page])
+    # 想定外の型で届いた値は permit が取り除くので、未指定として扱われる
+    permitted = params.permit(:page, event_search_form: %i[keyword start_at])
+    (permitted[:event_search_form] || {}).merge(page: permitted[:page])
   end
 end

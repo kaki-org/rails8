@@ -50,5 +50,25 @@ RSpec.describe 'Welcomes', type: :request do
         expect(response.body).to include event3.name
       end
     end
+    context '想定外の型のパラメータを指定したとき' do
+      before { Event.reindex }
+      it 'event_search_form が文字列でも全件かえってくる' do
+        get root_path, params: { event_search_form: 'abc' }
+        expect(response).to have_http_status(:success)
+        expect(response.body).to include(event1.name, event2.name, event3.name)
+      end
+      it 'start_at が数値や真偽値でも全件かえってくる' do
+        [5, true].each do |start_at|
+          get root_path, params: { event_search_form: { start_at: } }, as: :json
+          expect(response).to have_http_status(:success)
+          expect(response.body).to include(event1.name, event2.name, event3.name)
+        end
+      end
+      it 'page がハッシュでも全件かえってくる' do
+        get root_path, params: { page: { a: '1' } }
+        expect(response).to have_http_status(:success)
+        expect(response.body).to include(event1.name, event2.name, event3.name)
+      end
+    end
   end
 end
