@@ -110,6 +110,17 @@ dip rails searchkick:reindex CLASS=Event
 - `MYSQL_PORT`: MySQL ポート (デフォルト: 3306)
 - GitHub OAuth 設定が必要
 
+### アップロード画像の保存先（production）
+
+production の Active Storage はローカルディスク（`storage/`）に保存します。コンテナを作り直しても画像が消えないように、名前付きボリュームを割り当ててください。
+
+```bash
+docker run -v rails8_storage:/app/storage ...
+```
+
+- 単一サーバでの運用が前提です。複数台で動かす場合は、S3 などのオブジェクトストレージへの切り替えが必要です。
+- 画像は DB のバックアップに含まれません。`rails8_storage` ボリュームも別途バックアップしてください。
+
 ## 🧪 テスト
 
 ```bash

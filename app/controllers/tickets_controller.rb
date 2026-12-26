@@ -12,11 +12,17 @@ class TicketsController < ApplicationController
       t.comment = params[:ticket][:comment]
     end
     redirect_to event, notice: 'このイベントに参加表明しました' if @ticket.save
+  rescue ActiveRecord::RecordNotUnique
+    redirect_to event, alert: 'このイベントには既に参加表明しています'
   end
 
   def destroy
     ticket = current_user.tickets.find_by(event_id: params[:event_id])
-    ticket.destroy!
-    redirect_to event_path(params[:event_id]), notice: 'このイベントの参加をキャンセルしました'
+    if ticket
+      ticket.destroy!
+      redirect_to event_path(params[:event_id]), notice: 'このイベントの参加をキャンセルしました'
+    else
+      redirect_to event_path(params[:event_id]), alert: 'このイベントには参加表明していません'
+    end
   end
 end
