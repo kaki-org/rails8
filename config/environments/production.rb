@@ -43,7 +43,10 @@ Rails.application.configure do
   config.active_storage.service = :local
 
   # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
-  # config.force_ssl = true
+  # TLS を終端するプロキシの後ろで動かす場合は、プロキシが X-Forwarded-Proto を付けること（無いとリダイレクトがループする）
+  config.force_ssl = true
+  # HTTP で届くヘルスチェックを 301 にしない
+  config.ssl_options = { redirect: { exclude: ->(request) { request.path == '/status' } } }
 
   # Include generic and useful information about system operation, but avoid logging too much
   # information to avoid inadvertent exposure of personally identifiable information (PII).
