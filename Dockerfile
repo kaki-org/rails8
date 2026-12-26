@@ -32,5 +32,7 @@ COPY --chown=rails . /app
 RUN bin/rails assets:precompile
 
 VOLUME /app/public
+# Active Storage（production は :local）の保存先。消えないよう名前付きボリュームを割り当てる
+VOLUME /app/storage
 
 CMD ["bin/rails", "s", "-b", "0.0.0.0"]
