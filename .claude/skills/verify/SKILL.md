@@ -18,15 +18,16 @@ allowed-tools: Bash(git status *) Bash(git diff *) Bash(bundle exec rubocop *) B
 ## 0. 変更範囲をつかむ
 
 - `git diff --name-only` と `git diff --name-only --cached` で未コミットの変更を、ブランチ上なら `git diff --name-only main...HEAD` も見る
-- 変更が無ければ「確かめる変更がありません」と報告して終わる
+- `git status --short` の `??` 行（`git add` 前の新しいファイル）も変更に含める
+- 変更が無ければ「確かめる変更がありません」と報告して終わる。ただし引数が `full` のときは、変更が無くても 3. の全体チェックを行う
 
 ## 1. 前提を確かめる
 
 RSpec は MySQL と OpenSearch に実際に接続する（Searchkick のスタブは無い）。先に両方へ届くか見る。
 
 - MySQL: `RAILS_ENV=test bundle exec rails runner 'ActiveRecord::Base.connection.execute("SELECT 1"); puts :ok'`
-- OpenSearch: `curl -fsS "${OPENSEARCH_URL:-http://localhost:9200}/_cat/health?h=status"`
-- どちらかに届かないときは、接続先（`MYSQL_HOST` / `MYSQL_PORT` / `OPENSEARCH_URL`）と docker-compose・direnv の状態を報告に書き、RSpec は「未実行」とする。RuboCop は DB なしで回せるので続ける
+- OpenSearch: `curl -fsS "${OPENSEARCH_URL:-${ELASTIC_SEARCH_URL:-http://localhost:9200}}/_cat/health?h=status"`（アプリの `config/initializers/searchkick.rb` と同じ優先順）
+- どちらかに届かないときは、接続先（`MYSQL_HOST` / `MYSQL_PORT` / `OPENSEARCH_URL` / `ELASTIC_SEARCH_URL`）と docker-compose・direnv の状態を報告に書き、RSpec は「未実行」とする。RuboCop は DB なしで回せるので続ける
 - `ActiveRecord::PendingMigrationError` が出たら `RAILS_ENV=test bin/rails db:migrate` を一度だけ実行してよい（test DB のみ）
 
 ## 2. 速いチェック（変更したファイルだけ）
@@ -53,7 +54,7 @@ RSpec は MySQL と OpenSearch に実際に接続する（Searchkick のスタ�
 1. `bundle exec rubocop`（CI では走らないので、ここで必ず回す）
 2. `bundle exec brakeman`
 3. `bundle exec rspec`
-4. `app/javascript/`・`app/assets/`・`package.json`・`pnpm-lock.yaml` を変えたときだけ `bundle exec rails assets:precompile`。終わったら `git status` で、生成物がコミット対象に入っていないか確かめる
+4. `app/javascript/`・`app/assets/`・`config/webpack/`・`package.json`・`pnpm-lock.yaml` を変えたときだけ `bundle exec rails assets:precompile`。終わったら `git status` で、生成物がコミット対象に入っていないか確かめる
 
 ## 失敗したとき
 
